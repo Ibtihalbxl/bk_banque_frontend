@@ -1,7 +1,7 @@
-/* Container */
+/* Container - Harmonisé avec navbar */
 .dashboard-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+  background: linear-gradient(to bottom right, #1e293b, #0f172a);
   padding: 2rem;
 }
 
@@ -18,7 +18,7 @@
 .dashboard-title {
   font-size: 2.5rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #f1f5f9;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -32,7 +32,7 @@
 
 .dashboard-subtitle {
   font-size: 1.125rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 /* Stats Grid */
@@ -44,36 +44,52 @@
 }
 
 .stat-card {
-  background: white;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
   border-radius: 1rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.3);
   overflow: hidden;
   transition: all 0.3s;
 }
 
 .stat-card:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  transform: translateY(-4px);
+  border-color: rgba(71, 85, 105, 0.6);
 }
 
 .stat-card-header {
   padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
 }
 
+.stat-card-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+/* Couleurs harmonisées avec la navbar */
 .stat-card-header.bg-blue {
-  background: linear-gradient(to right, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
 }
 
 .stat-card-header.bg-purple {
-  background: linear-gradient(to right, #a855f7, #9333ea);
+  background: linear-gradient(135deg, #475569, #64748b);
 }
 
 .stat-card-header.bg-green {
-  background: linear-gradient(to right, #10b981, #059669);
+  background: linear-gradient(135deg, #334155, #475569);
 }
 
 .stat-card-header.bg-orange {
-  background: linear-gradient(to right, #f97316, #ea580c);
+  background: linear-gradient(135deg, #1e293b, #334155);
 }
 
 .stat-header-content {
@@ -86,6 +102,7 @@
 .stat-card-header i {
   color: white;
   font-size: 2rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
 }
 
 .stat-badge {
@@ -97,14 +114,16 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: white;
+  backdrop-filter: blur(10px);
 }
 
 .stat-badge.positive {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
 .stat-badge.negative {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .stat-info {
@@ -115,12 +134,15 @@
   font-size: 0.875rem;
   opacity: 0.9;
   margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .stat-value {
   font-size: 2rem;
   font-weight: bold;
   margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .stat-subtitle {
@@ -131,8 +153,7 @@
 
 .stat-card-line {
   height: 0.5rem;
-  background: linear-gradient(to right, transparent, white, transparent);
-  opacity: 0.5;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
 }
 
 /* Charts Grid */
@@ -144,15 +165,17 @@
 }
 
 .chart-card {
-  background: white;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
   border-radius: 1rem;
   padding: 2rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  transition: all 0.3s;
 }
 
 .chart-card:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  border-color: rgba(71, 85, 105, 0.6);
 }
 
 .chart-header {
@@ -170,7 +193,7 @@
 .chart-header h2 {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #f1f5f9;
   margin: 0;
 }
 
@@ -186,6 +209,7 @@
   position: relative;
   width: 16rem;
   height: 16rem;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
 }
 
 .donut-svg {
@@ -196,6 +220,7 @@
 
 .donut-segment {
   transition: all 1s ease;
+  filter: drop-shadow(0 0 10px currentColor);
 }
 
 .donut-center {
@@ -209,14 +234,17 @@
 .donut-value {
   font-size: 2.5rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #f1f5f9;
   margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .donut-label {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #94a3b8;
   margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 /* Account Types */
@@ -231,8 +259,16 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #f8fafc;
+  background: rgba(15, 23, 42, 0.5);
   border-radius: 0.75rem;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  transition: all 0.3s;
+}
+
+.account-type-item:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(71, 85, 105, 0.5);
+  transform: translateX(4px);
 }
 
 .account-type-info {
@@ -245,19 +281,21 @@
   width: 1rem;
   height: 1rem;
   border-radius: 9999px;
+  box-shadow: 0 0 10px currentColor;
 }
 
+/* Couleurs harmonisées */
 .account-type-color.red {
   background: #ef4444;
 }
 
-.account-type-color.gray {
-  background: #6b7280;
+.account-type-color.indigo {
+  background: #3b82f6;
 }
 
 .account-type-name {
   font-weight: 600;
-  color: #334155;
+  color: #e2e8f0;
 }
 
 .account-type-stats {
@@ -267,13 +305,13 @@
 .account-type-count {
   font-size: 1.125rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #f1f5f9;
   margin: 0;
 }
 
 .account-type-percentage {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #94a3b8;
   margin: 0;
 }
 
@@ -290,7 +328,7 @@
 }
 
 .bar-item:hover {
-  transform: translateX(4px);
+  transform: translateX(8px);
 }
 
 .bar-info {
@@ -302,73 +340,79 @@
 
 .bar-label {
   font-weight: 600;
-  color: #334155;
+  color: #cbd5e1;
 }
 
 .bar-amount {
   font-size: 0.875rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #3b82f6;
 }
 
 .bar-track {
   position: relative;
   height: 2rem;
-  background: #f1f5f9;
+  background: rgba(15, 23, 42, 0.7);
   border-radius: 9999px;
   overflow: hidden;
+  border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
 .bar-fill {
   position: absolute;
   height: 100%;
-  background: linear-gradient(to right, #3b82f6, #a855f7);
+  background: linear-gradient(to right, #1e40af, #3b82f6);
   border-radius: 9999px;
   transition: width 1s ease;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
 }
 
 .bar-fill:hover {
-  background: linear-gradient(to right, #2563eb, #9333ea);
+  background: linear-gradient(to right, #1e3a8a, #2563eb);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
 }
 
 .bar-shine {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.2);
-  animation: pulse 2s infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 3s infinite;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
   }
-  50% {
-    opacity: 0.5;
+  100% {
+    transform: translateX(100%);
   }
 }
 
 /* Max Balance Card */
 .max-balance-card {
   padding: 1rem;
-  background: linear-gradient(to right, #dbeafe, #e9d5ff);
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(59, 130, 246, 0.1));
   border-radius: 0.75rem;
-  border: 1px solid #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .max-balance-label {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #94a3b8;
   margin: 0 0 0.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .max-balance-value {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #1e293b;
+  color: #3b82f6;
   margin: 0;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
 }
 
-/* Footer Stats */
+/* Footer Stats - Harmonisé avec navbar */
 .footer-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -379,36 +423,55 @@
   padding: 1.5rem;
   border-radius: 1rem;
   color: white;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05));
+  pointer-events: none;
 }
 
 .footer-stat-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
 }
 
+/* Couleurs harmonisées avec navbar */
 .footer-stat-card.blue {
-  background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
 }
 
 .footer-stat-card.green {
-  background: linear-gradient(to bottom right, #10b981, #059669);
+  background: linear-gradient(135deg, #334155, #475569);
 }
 
 .footer-stat-card.purple {
-  background: linear-gradient(to bottom right, #a855f7, #9333ea);
+  background: linear-gradient(135deg, #475569, #64748b);
 }
 
 .footer-stat-label {
   font-size: 0.875rem;
   opacity: 0.9;
   margin: 0 0 0.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .footer-stat-value {
   font-size: 2rem;
   font-weight: bold;
   margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 /* Responsive */

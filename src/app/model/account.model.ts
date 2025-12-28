@@ -7,22 +7,20 @@ export interface Compte {
   overDraft?: number;
   interestRate?: number;
 }
+export interface Operation {
+  id: number;
+  operationDate: Date;
+  montant: number;   // ✅ EXACTEMENT comme le backend
+  type: 'DEBIT' | 'CREDIT';
+  description: string;
+}
 
 export interface AccountDetails {
-  accountId: string;
-  balance: number;
-  type?: string;           // ✅ Ajouté
-  status?: string;          // ✅ Ajouté
+  compteId: string;
+  solde: number;
   currentPage: number;
   totalPages: number;
   pageSize: number;
-  accountOperationDTOS: OperationAccount[];
+  OperationDTOS: Operation[]; // ✅ EXACTEMENT pareil
 }
 
-export interface OperationAccount {
-  id: number;
-  operationDate: Date;
-  amount: number;
-  type: string;
-  description: string;
-}

@@ -40,8 +40,11 @@
 
       <!-- Détails du compte -->
       <ng-container *ngIf="accountDetails && !loading">
-
-        <!-- Informations du compte -->
+        <p class="mb-0 fw-bold text-success">
+          {{ accountDetails.solde | number:'1.2-2' }}
+          <small class="text-muted">MAD</small>
+        </p>
+                <!-- Informations du compte -->
         <div class="card shadow-sm border-0 mb-4">
           <div class="card-header bg-primary text-white">
             <h5 class="mb-0">
@@ -52,12 +55,12 @@
             <div class="row">
               <div class="col-md-6">
                 <p class="text-muted mb-1">ID du compte</p>
-                <p class="mb-0 fw-bold text-dark">{{ accountDetails.accountId }}</p>
+                <p class="mb-0 fw-bold text-dark">{{ accountDetails.compteId }}</p>
               </div>
               <div class="col-md-6">
                 <p class="text-muted mb-1">Solde</p>
                 <p class="mb-0 fw-bold text-success">
-                  {{ accountDetails.balance | number:'1.2-2' }}
+                  {{ accountDetails.solde | number:'1.2-2' }}
                   <small class="text-muted">MAD</small>
                 </p>
               </div>
@@ -84,7 +87,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr *ngFor="let op of accountDetails.accountOperationDTOS">
+                <tr *ngFor="let op of accountDetails.OperationDTOS">
                   <td>{{ op.operationDate | date:'dd/MM/yyyy HH:mm' }}</td>
                   <td>
                       <span class="badge" [ngClass]="{
@@ -94,7 +97,7 @@
                         {{ op.type }}
                       </span>
                   </td>
-                  <td class="fw-bold">{{ op.amount | number:'1.2-2' }} MAD</td>
+                  <td class="fw-bold">{{ op.montant | number:'1.2-2' }} MAD</td>
                   <td>{{ op.description }}</td>
                 </tr>
                 </tbody>

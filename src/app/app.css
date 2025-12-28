@@ -1,10 +1,16 @@
-
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
+/* App Container */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #2b3f70, #1e293b);
 }
 
-.container {
-  padding-top: 20px;
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
 }
